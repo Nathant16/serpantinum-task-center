@@ -55,16 +55,13 @@ Rectangle {
             font.weight: Font.Bold
         }
 
-        PluginText {
+        PluginIcon {
             Layout.alignment: Qt.AlignVCenter
             visible: root.active
-            text: root.descending ? "↓" : "↑"
-            textFormat: Text.PlainText
+            text: root.descending ? "󰁅" : "󰁝"
             color: ThemeBackend.mauve
             Behavior on color { ColorAnimation { duration: 180; easing.type: Easing.OutCubic } }
-            font.family: ThemeBackend.fontFamily
-            font.pixelSize: root.s(11)
-            font.weight: Font.Bold
+            font.pixelSize: root.s(12)
         }
     }
 }

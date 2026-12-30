@@ -16,10 +16,10 @@
   "set_sort_descending": "Sort descending",
   "set_sort_descending_desc": "Largest values first; clicking a column header reverses the order.",
   "set_refresh_interval": "Refresh interval",
-  "set_refresh_interval_desc": "How often the popup refreshes process stats while it is open (100–10000 ms).",
+  "set_refresh_interval_desc": "How often the popup refreshes process stats while it is open (500–10000 ms).",
   "unit_ms": " ms",
   "set_bar_show_text": "Show text on bar button",
-  "set_bar_show_text_desc": "Show the Tasks label next to the icon in the Button bar style. Turn off for a compact icon-only button.",
+  "set_bar_show_text_desc": "Show the Tasks label next to the icon in the Button bar styles. Turn off for a compact icon-only button.",
   "set_show_summary": "Show summary cards",
   "set_show_summary_desc": "Show CPU, GPU, RAM, disk and network totals above the process list.",
   "set_show_summary_details": "Show summary details",
@@ -60,5 +60,6 @@
   "error.snapshot_failed": "Could not read process information.",
   "error.helper_failed": "Task Center helper failed.",
   "error.busy": "Another task is already being ended.",
-  "error.unknown": "Something went wrong."
+  "error.unknown": "Something went wrong.",
+  "error.python_missing": "python3 is not installed. Task Center needs Python 3 to read processes and end tasks."
 }

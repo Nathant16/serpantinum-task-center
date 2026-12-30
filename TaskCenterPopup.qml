@@ -48,7 +48,7 @@ Popup {
         }
         let ms = Number(value === undefined || value === null ? 1500 : value);
         if (!isFinite(ms) || ms <= 0) return 1500;
-        return Math.max(100, Math.min(10000, Math.round(ms)));
+        return Math.max(500, Math.min(10000, Math.round(ms)));
     }
     readonly property bool showSummary: root.settingValue("show_summary", true) !== false
     readonly property bool summaryDetails: root.settingValue("show_summary_details", false) === true
@@ -64,6 +64,7 @@ Popup {
     readonly property real colAction: root.s(90)
 
     readonly property bool hasError: root.canExec && root.errorText !== ""
+    readonly property color mutedValueColor: root.plugin && root.plugin.theme ? root.plugin.theme.subtext0 : ThemeBackend.subtext0
     readonly property bool hasActiveFilters: root.filterCpu || root.filterGpu || root.filterRam || root.filterDisk || root.filterNet
 
     readonly property real cpuPercent: root.hasSnapshot ? Number(root.cpuStats.percent || 0) : 0
@@ -568,8 +569,10 @@ Popup {
                     spacing: root.s(4)
 
                     Item {
+                        id: columnHeader
                         Layout.fillWidth: true
                         Layout.preferredHeight: root.s(28)
+                        visible: root.canExec
 
                         RowLayout {
                             anchors.fill: parent
@@ -660,6 +663,7 @@ Popup {
                         ListView {
                             id: appList
                             anchors.fill: parent
+                            visible: root.canExec
                             clip: true
                             spacing: root.s(2)
                             boundsBehavior: Flickable.StopAtBounds
@@ -745,7 +749,7 @@ Popup {
                                         horizontalAlignment: Text.AlignRight
                                         text: root.fmtPct(processRow.cpu, false)
                                         textFormat: Text.PlainText
-                                        color: processRow.cpu >= 0.05 ? ThemeBackend.text : ThemeBackend.overlay0
+                                        color: processRow.cpu >= 0.05 ? ThemeBackend.text : root.mutedValueColor
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: root.s(10.5)
                                         font.weight: Font.Medium
@@ -758,7 +762,7 @@ Popup {
                                         horizontalAlignment: Text.AlignRight
                                         text: root.fmtPctOrDash(processRow.gpu)
                                         textFormat: Text.PlainText
-                                        color: processRow.gpu >= 0.05 ? ThemeBackend.text : ThemeBackend.overlay0
+                                        color: processRow.gpu >= 0.05 ? ThemeBackend.text : root.mutedValueColor
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: root.s(10.5)
                                         font.weight: Font.Medium
@@ -784,7 +788,7 @@ Popup {
                                         horizontalAlignment: Text.AlignRight
                                         text: processRow.disk > 0 ? root.fmtRate(processRow.disk) : "—"
                                         textFormat: Text.PlainText
-                                        color: processRow.disk > 0 ? ThemeBackend.text : ThemeBackend.overlay0
+                                        color: processRow.disk > 0 ? ThemeBackend.text : root.mutedValueColor
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: root.s(10.5)
                                         font.weight: Font.Medium
@@ -797,7 +801,7 @@ Popup {
                                         horizontalAlignment: Text.AlignRight
                                         text: processRow.net > 0 ? root.fmtRate(processRow.net) : "—"
                                         textFormat: Text.PlainText
-                                        color: processRow.net > 0 ? ThemeBackend.text : ThemeBackend.overlay0
+                                        color: processRow.net > 0 ? ThemeBackend.text : root.mutedValueColor
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: root.s(10.5)
                                         font.weight: Font.Medium

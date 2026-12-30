@@ -30,10 +30,10 @@ English | [Russian](README.ru.md)
   with an icon and the **Tasks** label), **Active button** (the same pill in
   the theme accent colour) and **Icon** (icon only). Pick a variant when
   adding the module in **Settings → Bar**. The **Show text on bar button**
-  toggle in the Task Center bar module card turns the Button label on or off —
-  when off, the button becomes a compact icon-only pill. Clicking the button
-  opens the Task Center popup anchored under the bar; clicking it again closes
-  it.
+  plugin setting turns the Button label on or off — when off, the button
+  becomes a compact icon-only pill; on vertical bars the pill is always
+  icon-only. Clicking the button opens the Task Center popup anchored under
+  the bar; clicking it again closes it.
 - **Live totals**: compact single-line CPU, GPU, RAM, Disk and Net summary
   cards, updated automatically while the popup is open. The optional second
   line (**Show summary details**) shows CPU frequency (`current / max`), GPU
@@ -59,8 +59,8 @@ English | [Russian](README.ru.md)
   list does not flicker under the pointer.
 - Clean loading, empty, filter-empty, permission-required and error states.
 - English and Russian translations.
-- Seven persistent plugin settings for sorting defaults, refresh interval in
-  milliseconds and popup contents.
+- Eight persistent plugin settings for the bar button label, sorting
+  defaults, refresh interval in milliseconds and popup contents.
 
 ## Requirements
 
@@ -91,10 +91,11 @@ English | [Russian](README.ru.md)
 1. Install the plugin (marketplace, folder or `serpantinum plugin link`).
 2. Grant the `exec` permission when Serpantinum asks for it.
 3. Open **Settings → Bar**, find **Task Center: Task Center** and add it to the
-   bar (choose the Button, Active button or Icon variant). The **Show text on
-   bar button** toggle in the same card hides or shows the Tasks label on the
-   button styles.
-4. Click the new bar button to open the task manager.
+   bar (choose the Button, Active button or Icon variant).
+4. In **Settings → Plugins → Task Center**, enable or disable **Show text on
+   bar button** to choose between the labelled pill and a compact icon-only
+   button.
+5. Click the new bar button to open the task manager.
 
 ```bash
 serpantinum plugin install nathant.task-center
@@ -115,7 +116,8 @@ serpantinum plugin install Nathant16/serpantinum-task-center
 | --- | --- | --- |
 | `default_sort` | `cpu` | Column used when the popup opens: CPU, GPU, RAM, Disk or Net. |
 | `sort_descending` | `true` | Largest values first; clicking a column header reverses the order. |
-| `refresh_interval_ms` | `1500` | Milliseconds between snapshots while the popup is open (100–10000 ms, step 100 ms). |
+| `refresh_interval_ms` | `1500` | Milliseconds between snapshots while the popup is open (500–10000 ms, step 100 ms). |
+| `bar_show_text` | `true` | Show the Tasks label next to the icon on the Button bar styles; turn off for a compact icon-only pill. |
 | `show_summary` | `true` | Show the CPU / GPU / RAM / Disk / Net summary cards above the table. Turning it off gives the list more rows. |
 | `show_summary_details` | `false` | Show the second line under the summary values (CPU frequency, GPU video memory, RAM used/total, disk and network rates). |
 | `alternate_rows` | `true` | Highlight every second process row like the SMART attributes table. |
@@ -210,7 +212,7 @@ Programs used: `python3` only.
   are listed as separate rows (as in classic process managers).
 - Kernel threads and zombies are hidden to keep the list focused on user
   tasks.
-- The popup shows a snapshot every refresh interval (from 100 ms to 10 s); a
+- The popup shows a snapshot every refresh interval (from 500 ms to 10 s); a
   process that starts and exits between refreshes may not appear.
 
 ## Troubleshooting
@@ -218,6 +220,7 @@ Programs used: `python3` only.
 | Symptom | Fix |
 | --- | --- |
 | "Run commands permission required" | Enable **Run commands (exec)** for Task Center in **Settings → Plugins**, or run `serpantinum plugin permissions nathant.task-center grant exec`. |
+| "python3 is not installed" | Install Python 3 (`python3`); Task Center uses only its standard library. |
 | No Task Center button in the bar | Add it in **Settings → Bar** (look for **Task Center**). |
 | GPU column shows `—` for every process | The GPU driver does not expose DRM `fdinfo` engine counters; overall GPU load can still appear if `gpu_busy_percent` is available or the NVIDIA NVML library is loaded. |
 | Net column is empty | Only TCP sockets of the current user are attributed per process; UDP traffic and sockets of other users show `0`. |
@@ -241,7 +244,7 @@ python3 helper/taskcenter_helper.py --data-dir /tmp/d --run-dir /tmp/r --cache-d
 Files:
 
 - `serpantinum-plugin.json` — manifest: bar module (Button/Active button/Icon
-  variants and the show-text toggle), popup and seven settings.
+  variants), popup and eight settings.
 - `Main.qml` — `PluginMain` bridge: runs snapshot/kill helper commands and
   keeps the latest snapshot, loading state and localized errors.
 - `BarTaskCenter.qml` — native `BarFace` bar module.

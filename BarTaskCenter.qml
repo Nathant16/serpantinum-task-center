@@ -6,11 +6,17 @@ import qs.sdk
 BarFace {
     id: root
 
-    readonly property string showTextKey: "taskCenterShowText"
+    property int settingsTick: 0
+
     readonly property string style: root.variant === "icon" ? "icon" : "button"
     readonly property bool activeVariant: root.style === "button" && root.variant === "button_active"
-    readonly property bool showText: root.readSetting(root.showTextKey, "", true) !== false
-    readonly property bool showButtonText: root.style === "button" && root.showText
+    readonly property bool showText: {
+        let tick = root.settingsTick + root.configRevision;
+        if (!root.plugin || !root.plugin.setting) return true;
+        return root.plugin.setting("bar_show_text", true) !== false;
+    }
+    readonly property bool vertical: root.isVertical === true
+    readonly property bool showButtonText: root.style === "button" && root.showText && !root.vertical
     readonly property color accentColor: root.themeAccent(root.module && root.module.moduleId ? root.module.moduleId : "")
     readonly property color pillColor: root.activeVariant
         ? (root.isCompact ? Qt.lighter(root.accentColor, 1.08) : root.accentColor)
@@ -29,6 +35,10 @@ BarFace {
         if (!root.showButtonText) return root.pillHeight;
         return Math.ceil(root.iconWidth + 8 + labelMetrics.advanceWidth) + root.horizontalPadding * 2 + 2;
     }
+    readonly property real verticalPill: {
+        let limit = root.barHeight - (root.isCompact ? root.s(8) : root.s(6));
+        return Math.max(root.s(16), Math.min(root.pillHeight, limit));
+    }
 
     padding: root.style === "icon" ? root.s(root.isCompact ? 6 : 8) : root.s(root.isCompact ? 4 : 5)
 
@@ -42,6 +52,12 @@ BarFace {
     }
 
     onClicked: root.openPopup()
+
+    Connections {
+        target: root.plugin
+        ignoreUnknownSignals: true
+        function onSettingsDataChanged() { root.settingsTick += 1; }
+    }
 
     HoverHandler {
         id: barHover
@@ -63,8 +79,8 @@ BarFace {
     }
 
     Item {
-        implicitWidth: root.style === "icon" ? root.iconWidth : root.buttonPillWidth
-        implicitHeight: root.style === "icon" ? root.iconHeight : root.pillHeight
+        implicitWidth: root.style === "icon" ? root.iconWidth : (root.vertical ? root.verticalPill : root.buttonPillWidth)
+        implicitHeight: root.style === "icon" ? root.iconHeight : (root.vertical ? root.verticalPill : root.pillHeight)
         width: implicitWidth
         height: implicitHeight
 

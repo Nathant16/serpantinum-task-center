@@ -55,16 +55,7 @@
             "icon": "󰓅",
             "face": "BarTaskCenter.qml"
           }
-        },
-        "toggles": [
-          {
-            "key": "taskCenterShowText",
-            "icon": "󰓅",
-            "label": "@set_bar_show_text",
-            "description": "@set_bar_show_text_desc",
-            "default": true
-          }
-        ]
+        }
       }
     ],
     "popups": [
@@ -119,11 +110,18 @@
         "label": "@set_refresh_interval",
         "description": "@set_refresh_interval_desc",
         "default": 1500,
-        "min": 100,
+        "min": 500,
         "max": 10000,
         "step": 100,
         "decimals": 0,
         "suffix": "@unit_ms"
+      },
+      {
+        "key": "bar_show_text",
+        "type": "switch",
+        "label": "@set_bar_show_text",
+        "description": "@set_bar_show_text_desc",
+        "default": true
       },
       {
         "key": "show_summary",

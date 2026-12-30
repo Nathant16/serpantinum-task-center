@@ -36,6 +36,7 @@ PluginMain {
         }
         let argv = root.baseArgs().concat(args);
         let started = root.plugin.exec(argv, function(code, out, err) {
+            if (!root) return;
             let data = null;
             try {
                 data = JSON.parse(String(out || "").trim());
@@ -43,9 +44,13 @@ PluginMain {
                 data = null;
             }
             if (!data || typeof data !== "object") {
-                let detail = String(err || "").trim();
-                if (detail === "") detail = "The helper exited with code " + code;
-                data = { "ok": false, "code": "helper_failed", "error": detail };
+                if (code === -1) {
+                    data = { "ok": false, "code": "python_missing", "error": "" };
+                } else {
+                    let detail = String(err || "").trim();
+                    if (detail === "") detail = "The helper exited with code " + code;
+                    data = { "ok": false, "code": "helper_failed", "error": detail };
+                }
             }
             if (cb) cb(data, code);
         });
