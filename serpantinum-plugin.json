@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "nathant.task-center",
+  "name": "@name",
+  "version": "0.1.0",
+  "description": "@description",
+  "authors": [
+    "Nathant"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "homepage": "https://github.com/Nathant16/serpantinum-task-center",
+  "tags": [
+    "system",
+    "monitor",
+    "processes",
+    "task manager",
+    "cpu",
+    "gpu",
+    "ram",
+    "disk",
+    "network"
+  ],
+  "serpantinum": ">=2.8.3",
+  "api": 1,
+  "icon": "󰓅",
+  "i18n": "i18n",
+  "main": "Main.qml",
+  "permissions": [
+    "exec"
+  ],
+  "programs": [
+    "python3"
+  ],
+  "contributes": {
+    "barModules": [
+      {
+        "id": "tasks",
+        "name": "@bar_name",
+        "icon": "󰓅",
+        "face": "BarTaskCenter.qml",
+        "defaultVariant": "button",
+        "variants": {
+          "button": {
+            "name": "@bar_style_button",
+            "icon": "󰓅",
+            "face": "BarTaskCenter.qml"
+          },
+          "button_active": {
+            "name": "@bar_style_button_active",
+            "icon": "󰓅",
+            "face": "BarTaskCenter.qml"
+          },
+          "icon": {
+            "name": "@bar_style_icon",
+            "icon": "󰓅",
+            "face": "BarTaskCenter.qml"
+          }
+        },
+        "toggles": [
+          {
+            "key": "taskCenterShowText",
+            "icon": "󰓅",
+            "label": "@set_bar_show_text",
+            "description": "@set_bar_show_text_desc",
+            "default": true
+          }
+        ]
+      }
+    ],
+    "popups": [
+      {
+        "id": "tasks",
+        "file": "TaskCenterPopup.qml",
+        "width": 880,
+        "height": 600,
+        "anchor": "bar"
+      }
+    ],
+    "settings": [
+      {
+        "key": "default_sort",
+        "type": "select",
+        "label": "@set_default_sort",
+        "description": "@set_default_sort_desc",
+        "default": "cpu",
+        "options": [
+          {
+            "value": "cpu",
+            "label": "@sort_cpu"
+          },
+          {
+            "value": "gpu",
+            "label": "@sort_gpu"
+          },
+          {
+            "value": "rss",
+            "label": "@sort_ram"
+          },
+          {
+            "value": "disk",
+            "label": "@sort_disk"
+          },
+          {
+            "value": "net",
+            "label": "@sort_net"
+          }
+        ]
+      },
+      {
+        "key": "sort_descending",
+        "type": "switch",
+        "label": "@set_sort_descending",
+        "description": "@set_sort_descending_desc",
+        "default": true
+      },
+      {
+        "key": "refresh_interval_ms",
+        "type": "number",
+        "label": "@set_refresh_interval",
+        "description": "@set_refresh_interval_desc",
+        "default": 1500,
+        "min": 100,
+        "max": 10000,
+        "step": 100,
+        "decimals": 0,
+        "suffix": "@unit_ms"
+      },
+      {
+        "key": "show_summary",
+        "type": "switch",
+        "label": "@set_show_summary",
+        "description": "@set_show_summary_desc",
+        "default": true
+      },
+      {
+        "key": "show_summary_details",
+        "type": "switch",
+        "label": "@set_show_summary_details",
+        "description": "@set_show_summary_details_desc",
+        "default": false
+      },
+      {
+        "key": "alternate_rows",
+        "type": "switch",
+        "label": "@set_alternate_rows",
+        "description": "@set_alternate_rows_desc",
+        "default": true
+      },
+      {
+        "key": "confirm_end",
+        "type": "switch",
+        "label": "@set_confirm_end",
+        "description": "@set_confirm_end_desc",
+        "default": true
+      }
+    ]
+  }
+}
